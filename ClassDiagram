@@ -1,0 +1,132 @@
+Class Diagram for Splitwise:
+
+Class User
+{
+
+id : int
+name : String
+email : String
+password : String
+expenses : List<UserExpense>
+groups : List<Group>
+
+}
+
+Class Expense
+{
+
+id : int
+expenseType : ExpenseType
+amount : int
+expenseStatus : ExpenseStatus
+whoPaid : User
+WhoOwns: User
+}
+
+class UserExpense
+{
+id : int
+otherUser : User
+expense : Expense
+}
+
+enum expenseType
+{
+EXPENDITURE,
+SETTLE_UP
+}
+
+enum expenseStatus
+{
+OPEN,
+SETTLED
+}
+
+Class Group
+{
+
+id : int
+name : String
+description : String
+admin : User
+members : List<User>
+expenses : List<Expense>
+}
+
+enum groupStatus
+{
+OPEN,
+SETTLED,
+CLOSED
+}
+
+enum userType
+{
+ADMIN,
+MEMBER
+}
+
+class GroupExpense
+{
+id :  int
+whoPaid : List<User>
+WhoOwes : List<User>
+splitType : SplitType
+
+splitStrategy : SplitStrategy
+}
+
+enum SplitType
+{
+EQUAL,
+RATIO,
+PERCENTAGE
+}
+
+interface SplitStrategy
+{
+splitInGroup(SplitType splitType, List<User> whoPaid , List<User> whoOwns)
+}
+
+class EqualSplitStrategy implements SplitStrategy
+{
+splitInGroup(SplitType splitType, List<User> whoPaid , List<User> whoOwns)
+}
+
+class RatioSplitStrategy implements SplitStrategy
+{
+splitInGroup(SplitType splitType, List<User> whoPaid , List<User> whoOwns)
+}
+
+class PercentageSplitStrategy implements SplitStrategy
+{
+splitInGroup(SplitType splitType, List<User> whoPaid , List<User> whoOwns)
+}
+
+class UserGroupMapping
+{
+groupid : int
+userid : int
+userType : UserType
+}
+
+Class Paymemt
+{
+id : int
+paymentId : int
+paymentType : PaymentType
+paymentStatus : PaymentStatus
+}
+
+enum PaymentType
+{
+UPI,
+CASH,
+CARD
+}
+
+enum PaymentStatus
+{
+SUCCESS,
+FAILURE
+}

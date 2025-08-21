@@ -1,0 +1,13 @@
+Requirement Document:
+
+Split wise system
+I/p - Hardcoded/User input
+data will persist - Mysql
+
+Core requirements:
+1) Users should be able to add expenses and settle up expenses directly with other users
+2) Users should be able to create group and only admin should be able to add or remove members
+3) All members should be able to add expenses in that group.
+4) We should be able to settle a group with as minimum as possible transactions.
+5) Users should be able to register themselves using email.
+6) Users should be able to login to their accounts.
