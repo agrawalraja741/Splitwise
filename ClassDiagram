@@ -21,6 +21,9 @@ amount : int
 expenseStatus : ExpenseStatus
 whoPaid : User
 WhoOwns: User
+
+splitStrategy : SplitStrategy
+
 }
 
 class UserExpense
@@ -64,16 +67,6 @@ enum userType
 {
 ADMIN,
 MEMBER
-}
-
-class GroupExpense
-{
-id :  int
-whoPaid : List<User>
-WhoOwes : List<User>
-splitType : SplitType
-
-splitStrategy : SplitStrategy
 }
 
 enum SplitType
