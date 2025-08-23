@@ -103,13 +103,6 @@ class PercentageSplitStrategy implements SplitStrategy
 splitInGroup(SplitType splitType, List<User> whoPaid , List<User> whoOwns)
 }
 
-class UserGroupMapping
-{
-groupid : int
-userid : int
-userType : UserType
-}
-
 Class Paymemt
 {
 id : int
