@@ -29,11 +29,11 @@ public class SplitwiseApplication implements CommandLineRunner {
 		userRequestDTO.setPassword("password");
 		UserResponseDTO userResponseDTO =  userController.createUser(userRequestDTO);
 
-		if(userResponseDTO != null) {
+		if(userResponseDTO != null && userResponseDTO.getResponseCode() == 201) {
 			System.out.println("User created successfully"+ userResponseDTO);
 		}
 		else {
-			System.out.println("User creation failed");
+			System.out.println(userResponseDTO.getResponseMessage());
 		}
 	}
 

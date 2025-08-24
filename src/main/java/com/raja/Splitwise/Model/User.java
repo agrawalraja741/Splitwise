@@ -19,7 +19,7 @@ public class User extends BaseEntity{
     private String password;
 
     @ManyToMany
-    private List<UserExpense> userExpenses;
+    private List<Expense> expenses;
 
     @ManyToMany
     private List<Group> groups;
